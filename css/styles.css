@@ -431,15 +431,32 @@ body:not(.is-wrapped) .portada .btn[data-sube] { transition-delay: 2.1s; }
 
 /* ───────── Menos movimiento ───────── */
 @media (prefers-reduced-motion: reduce) {
+  /* Con "Reducir movimiento" activo la página sigue viva, pero sin desplazamientos grandes ni movimiento
+     que arranque solo: las entradas son fundidos, y el abanico de tarjetas se conserva porque solo
+     responde al dedo de quien desliza. */
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
-  [data-ver], [data-sube], .paso { opacity: 1; transform: none; }
-  .titular .pal > span { transform: none; }
-  .carta { transform: none; filter: none; }
-  .carta__promesa, .carta__fila, .carta__nombre { opacity: 1 !important; transform: none; }
-  .carta__foto img, .carta__abajo { transform: none; }
   #luces { display: none; }
+  .portada__foto img, .cinta__pista, .regalo__lazo, .portada__baja span, .carta.es-tuya { animation: none !important; }
+  .portada__foto img { transform: scale(1.02) !important; }
+
+  [data-ver], [data-sube], .paso { transform: none !important; }
+  .titular .pal > span { transform: none !important; opacity: 0; transition: opacity 1.1s ease; transition-delay: calc(.3s + var(--i) * 60ms); }
+  body:not(.is-wrapped) .titular .pal > span { opacity: 1; }
+  .pasos::before { transform: none; }
+
+  .regalo__hoja, .regalo__cinta { transition: opacity .8s ease; }
+  .regalo.is-open .regalo__hoja, .regalo.is-open .regalo__cinta { transform: none; opacity: 0; }
+
+  .ficha__hoja { transform: none; opacity: 0; transition: opacity .4s ease; }
+  .ficha.is-open .ficha__hoja { opacity: 1; }
+  .ficha__foto img { transform: none; }
+  .lista__hoja { transform: none; opacity: 0; transition: opacity .35s ease; }
+  .lista.is-open .lista__hoja { opacity: 1; }
+  .ficha__hoja.cambia .ficha__cuerpo, .ficha__hoja.cambia .ficha__foto { animation: aparece .5s ease; }
+  .aviso { transition: opacity .3s ease; transform: translate(-50%, 0); opacity: 0; pointer-events: none; }
+  .aviso.is-on { opacity: 1; }
 }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
 
 /* Logo real */
 .marca img { height: 50px; width: auto; }

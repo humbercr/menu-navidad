@@ -197,7 +197,7 @@
     document.body.classList.remove('is-wrapped');
     if (!rapido) luces.estallar(innerWidth / 2, innerHeight * .36, 90);
     clearTimeout(regaloT);
-    regaloT = setTimeout(() => regalo.classList.add('is-gone'), rapido || calma ? 0 : 1900);
+    regaloT = setTimeout(() => regalo.classList.add('is-gone'), rapido ? 0 : calma ? 900 : 1900);
   }
   // Volver a envolver: tocar el logo de la barra repite la entrada.
   function envolver() {
@@ -490,7 +490,7 @@
     ficha.classList.remove('is-open');
     document.body.classList.remove('is-locked');
     fichaId = null;
-    setTimeout(() => { if (!ficha.classList.contains('is-open')) ficha.hidden = true; }, calma ? 0 : 760);
+    setTimeout(() => { if (!ficha.classList.contains('is-open')) ficha.hidden = true; }, calma ? 420 : 760);
     if (!desdeHistoria) {
       if (history.state && history.state.ritual) history.back();
       else history.replaceState(null, '', location.pathname + location.search);
@@ -538,7 +538,7 @@
     if (lista.hidden) return;
     lista.classList.remove('is-open');
     if (ficha.hidden) document.body.classList.remove('is-locked');
-    setTimeout(() => { if (!lista.classList.contains('is-open')) lista.hidden = true; }, calma ? 0 : 660);
+    setTimeout(() => { if (!lista.classList.contains('is-open')) lista.hidden = true; }, calma ? 370 : 660);
     focoPrevio && focoPrevio.focus && focoPrevio.focus({ preventScroll: true });
   }
   $('#deseosBtn').addEventListener('click', abrirLista);
@@ -554,7 +554,7 @@
 
   // ───────── Aparición, barra e imán ─────────
   $$('main section, .pie').forEach(sec => $$('[data-ver]', sec).forEach((el, n) => el.style.setProperty('--n', n)));
-  if ('IntersectionObserver' in window && !calma) {
+  if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
     $$('[data-ver]').forEach(el => io.observe(el));
   } else $$('[data-ver]').forEach(el => el.classList.add('is-in'));
