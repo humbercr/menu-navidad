@@ -190,15 +190,28 @@
 
   // ───────── Envoltorio ─────────
   const regalo = $('#regalo');
+  let regaloT;
   function desenvolver(rapido) {
     if (regalo.classList.contains('is-open')) return;
     regalo.classList.add('is-open');
     document.body.classList.remove('is-wrapped');
     if (!rapido) luces.estallar(innerWidth / 2, innerHeight * .36, 90);
-    setTimeout(() => regalo.classList.add('is-gone'), rapido || calma ? 0 : 1900);
-    try { sessionStorage.setItem('anthea-abierto', '1'); } catch {}
+    clearTimeout(regaloT);
+    regaloT = setTimeout(() => regalo.classList.add('is-gone'), rapido || calma ? 0 : 1900);
+  }
+  // Volver a envolver: tocar el logo de la barra repite la entrada.
+  function envolver() {
+    clearTimeout(regaloT);
+    scrollTo({ top: 0, behavior: 'auto' });
+    regalo.classList.remove('is-gone');
+    void regalo.offsetWidth;
+    regalo.classList.remove('is-open');
+    document.body.classList.add('is-wrapped');
+    $('.barra').classList.remove('is-hidden');
+    setTimeout(() => $('#abrir').focus({ preventScroll: true }), 50);
   }
   $('#abrir').addEventListener('click', () => desenvolver(false));
+  $('.barra .marca').addEventListener('click', e => { e.preventDefault(); envolver(); });
 
   // ───────── Antojos ─────────
   const cajaAntojos = $('#antojos');
@@ -527,8 +540,6 @@
   centrar(0, false);
   requestAnimationFrame(medirMazo);
   const inicial = location.hash.slice(1);
-  let yaAbierto = false;
-  try { yaAbierto = sessionStorage.getItem('anthea-abierto') === '1'; } catch {}
   if (porId(inicial)) { desenvolver(true); history.replaceState({ ritual: inicial }, '', '#' + inicial); abrirFicha(inicial, true); }
-  else if (yaAbierto || new URLSearchParams(location.search).has('directo')) desenvolver(true);
+  else if (new URLSearchParams(location.search).has('directo')) desenvolver(true);
 })();
