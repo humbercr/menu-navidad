@@ -103,7 +103,7 @@
   // ───────── Luces flotantes ─────────
   const luces = (() => {
     const cv = $('#luces');
-    if (calma || !cv.getContext) return { estallar() {} };
+    if (!cv.getContext) return { estallar() {} };
     const ctx = cv.getContext('2d');
     let w = 0, h = 0, dpr = 1, corriendo = true, t0 = performance.now();
     const punto = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -116,7 +116,7 @@
     g.addColorStop(1, 'rgba(238,203,128,0)');
     sg.fillStyle = g; sg.fillRect(0, 0, 64, 64);
 
-    const N = innerWidth < 700 ? 38 : 64;
+    const N = calma ? 0 : innerWidth < 700 ? 38 : 64;
     const flotan = Array.from({ length: N }, () => nueva(true));
     let chispas = [];
     function nueva(inicio) {
@@ -157,17 +157,19 @@
         ctx.drawImage(sprite, c.x - c.r, c.y - c.r, c.r * 2, c.r * 2);
       }
       ctx.globalAlpha = 1;
+      if (!N && !chispas.length) { corriendo = false; return; } // nada que dibujar: se detiene hasta el próximo estallido
       requestAnimationFrame(cuadro);
     }
     addEventListener('resize', medir);
     addEventListener('pointermove', e => { punto.tx = e.clientX / w - .5; punto.ty = e.clientY / h - .5; }, { passive: true });
     document.addEventListener('visibilitychange', () => {
-      corriendo = !document.hidden;
+      corriendo = !document.hidden && (N > 0 || chispas.length > 0);
       if (corriendo) { t0 = performance.now(); requestAnimationFrame(cuadro); }
     });
     medir(); requestAnimationFrame(cuadro);
     return {
       estallar(x, y, n = 70) {
+        if (!corriendo && !document.hidden) { corriendo = true; t0 = performance.now(); requestAnimationFrame(cuadro); }
         for (let i = 0; i < n; i++) {
           const ang = Math.random() * 6.28, f = 180 + Math.random() * 620, vida = .9 + Math.random() * 1.3;
           chispas.push({ x, y, vx: Math.cos(ang) * f, vy: Math.sin(ang) * f - 220, r: 3 + Math.random() * 9, vida, total: vida });
@@ -197,7 +199,7 @@
     document.body.classList.remove('is-wrapped');
     if (!rapido) luces.estallar(innerWidth / 2, innerHeight * .36, 90);
     clearTimeout(regaloT);
-    regaloT = setTimeout(() => regalo.classList.add('is-gone'), rapido ? 0 : calma ? 900 : 1900);
+    regaloT = setTimeout(() => regalo.classList.add('is-gone'), rapido ? 0 : 1900);
   }
   // Volver a envolver: tocar el logo de la barra repite la entrada.
   function envolver() {
