@@ -379,7 +379,7 @@
   }
 
   // ───────── Mensajes ─────────
-  const wa = (texto, sede) => `https://wa.me/${sede ? SEDES[sede] : ''}?text=${encodeURIComponent(texto)}`;
+  const wa = (texto, sede) => (sede ? `https://wa.me/${SEDES[sede]}?text=` : 'https://api.whatsapp.com/send?text=') + encodeURIComponent(texto);
   const enlace = id => 'https://antheacr.com/menu-navidad' + (id ? '#' + id : '');
   const msjQuiero = (r, sede) => `Hola Anthea 🌿 Quiero el ritual *${r.nombre}* (${colones(r.precio)}) del menú Christmas Wishes, en la sede de ${NOMBRE_SEDE[sede]}. ¿Me ayudan a agendarlo?`;
   const msjLista = sede => `Hola Anthea 🌿 Esta es mi lista de deseos del menú Christmas Wishes, para la sede de ${NOMBRE_SEDE[sede]}:\n${RITUALES.filter(r => deseos.has(r.id)).map(r => `• ${r.nombre} · ${colones(r.precio)}`).join('\n')}\n¿Me ayudan a agendar?`;
@@ -387,10 +387,6 @@
     const cuales = rs.map(r => `*${r.nombre}*`).join(rs.length === 2 ? ' o ' : ', ');
     return `Indirecta de diciembre 🎁 Ya sé qué quiero: ${cuales} en Anthea Salud & Estética.${rs.length === 1 ? ' ' + rs[0].promesa : ''} ${enlace(rs.length === 1 ? rs[0].id : '')}`.trim();
   };
-  async function compartir(texto) {
-    if (navigator.share && !fino) { try { await navigator.share({ text: texto }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    open(wa(texto, null), '_blank', 'noopener,noreferrer');
-  }
 
   // ───────── Ficha ─────────
   const ficha = $('#ficha'), hoja = $('#fichaHoja');
@@ -410,6 +406,7 @@
     const a = RITUALES[(i + RITUALES.length - 1) % RITUALES.length], s = RITUALES[(i + 1) % RITUALES.length];
     $('#fichaAntes').innerHTML = `← Anterior<b>${a.nombre}</b>`; $('#fichaAntes').dataset.id = a.id;
     $('#fichaDespues').innerHTML = `Siguiente →<b>${s.nombre}</b>`; $('#fichaDespues').dataset.id = s.id;
+    $('#fichaIndirecta').href = wa(msjIndirecta([r]), null);
     pintarBotonDeseo();
     contar(r.precio);
   }
@@ -468,7 +465,6 @@
   $('#fichaAntes').addEventListener('click', e => cambiarFicha(e.currentTarget.dataset.id));
   $('#fichaDespues').addEventListener('click', e => cambiarFicha(e.currentTarget.dataset.id));
   $('#fichaDeseo').addEventListener('click', e => alternarDeseo(fichaId, e));
-  $('#fichaIndirecta').addEventListener('click', () => compartir(msjIndirecta([porId(fichaId)])));
   addEventListener('popstate', () => {
     const id = location.hash.slice(1);
     if (porId(id)) abrirFicha(id, true); else cerrarFicha(true);
@@ -485,6 +481,7 @@
     $('#listaVacia').hidden = mios.length > 0;
     $('#listaAcciones').hidden = mios.length === 0;
     for (const s in SEDES) $('#lista' + s).href = wa(msjLista(s), s);
+    if (mios.length) $('#listaIndirecta').href = wa(msjIndirecta(mios), null);
   }
   function abrirLista() {
     focoPrevio = document.activeElement;
@@ -505,7 +502,6 @@
     if (e.target.closest('[data-cerrar-lista]')) return cerrarLista();
     const q = e.target.closest('[data-quitar]'); if (q) alternarDeseo(q.dataset.quitar);
   });
-  $('#listaIndirecta').addEventListener('click', () => compartir(msjIndirecta(RITUALES.filter(r => deseos.has(r.id)))));
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (!lista.hidden) cerrarLista(); else if (!ficha.hidden) cerrarFicha();
