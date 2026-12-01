@@ -273,7 +273,7 @@
   function activar(i) {
     activa = i;
     const r = RITUALES[i];
-    cartas.forEach((c, j) => c.classList.toggle('is-activa', j === i));
+    cartas.forEach((c, j) => { c.classList.toggle('is-activa', j === i); if (j !== i && !fino) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--rz', '0deg'); } });
     $$('span', puntos).forEach((s, j) => s.classList.toggle('is-on', j === i));
     $('#cuentaN').textContent = '0' + (i + 1);
     document.body.style.setProperty('--tinte', r.t);
@@ -327,6 +327,31 @@
       });
       c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--rz', '0deg'); });
     });
+  }
+
+  // En pantallas táctiles no hay puntero que incline la carta: la del frente se mece sola,
+  // la luz la recorre y todo el mazo se ladea con la velocidad del dedo.
+  if (!fino && !calma) {
+    let visible = false, sPrev = mazo.scrollLeft, inercia = 0, vivo = false;
+    const vida = t => {
+      if (!visible || document.hidden) { vivo = false; return; }
+      const v = mazo.scrollLeft - sPrev; sPrev = mazo.scrollLeft;
+      inercia += (Math.max(-9, Math.min(9, v * .22)) - inercia) * .18;
+      mazo.style.setProperty('--iz', inercia.toFixed(2) + 'deg');
+      const c = cartas[activa], s = t / 1000;
+      if (c) {
+        c.style.setProperty('--rx', (Math.sin(s * 1.1) * 4.5).toFixed(2) + 'deg');
+        c.style.setProperty('--rz', (Math.cos(s * .8) * 1.3).toFixed(2) + 'deg');
+        c.style.setProperty('--mx', (50 + Math.sin(s * .7) * 45).toFixed(1) + '%');
+        c.style.setProperty('--my', (30 + Math.cos(s * .9) * 30).toFixed(1) + '%');
+      }
+      requestAnimationFrame(vida);
+    };
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && !vivo) { vivo = true; sPrev = mazo.scrollLeft; requestAnimationFrame(vida); }
+    }, { threshold: .1 }).observe(mazo);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !vivo) { vivo = true; requestAnimationFrame(vida); } });
   }
 
   mazo.addEventListener('click', e => {
