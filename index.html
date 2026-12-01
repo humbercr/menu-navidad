@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Christmas Wishes · Menú de diciembre · Anthea Salud &amp; Estética</title>
+  <meta name="description" content="Seis rituales de spa para cerrar el año: el menú de diciembre de Anthea Salud &amp; Estética.">
+  <meta name="theme-color" content="#06211c">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://antheacr.com/menu-navidad">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Anthea Salud &amp; Estética">
+  <meta property="og:url" content="https://antheacr.com/menu-navidad">
+  <meta property="og:title" content="Christmas Wishes · Menú de diciembre · Anthea">
+  <meta property="og:description" content="Seis rituales de spa para cerrar el año. Elegí tu deseo.">
+  <meta property="og:image" content="https://antheacr.com/menu-navidad/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="img/icono-48.png">
+  <link rel="apple-touch-icon" href="img/icono-180.png">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-normal.woff2" crossorigin>
+  <link rel="preload" as="image" href="img/portada.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-wrapped">
+
+  <canvas id="luces" aria-hidden="true"></canvas>
+
+  <!-- Envoltorio: el menú llega como un regalo -->
+  <div class="regalo" id="regalo">
+    <div class="regalo__hoja regalo__hoja--izq"></div>
+    <div class="regalo__hoja regalo__hoja--der"></div>
+    <div class="regalo__cinta regalo__cinta--v"></div>
+    <div class="regalo__cinta regalo__cinta--h"></div>
+    <p class="marca"><img src="img/logo-anthea.png" alt="Anthea Salud &amp; Estética" width="720" height="376"></p>
+    <div class="regalo__centro">
+      <svg class="regalo__lazo" viewBox="0 0 200 120" aria-hidden="true">
+        <path class="lazo__ala" d="M100 62 C70 10 18 14 22 52 C25 84 70 80 100 62Z"/>
+        <path class="lazo__ala" d="M100 62 C130 10 182 14 178 52 C175 84 130 80 100 62Z"/>
+        <path class="lazo__cola" d="M96 66 C84 86 74 100 60 114 L82 108 L88 118 C94 100 98 84 100 68Z"/>
+        <path class="lazo__cola" d="M104 66 C116 86 126 100 140 114 L118 108 L112 118 C106 100 102 84 100 68Z"/>
+        <ellipse class="lazo__nudo" cx="100" cy="62" rx="13" ry="11"/>
+      </svg>
+      <p class="regalo__texto">Tenemos algo para vos</p>
+      <button class="btn btn--oro" id="abrir" type="button">Abrir el menú de diciembre</button>
+    </div>
+  </div>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="Anthea Salud y Estética, inicio"><img src="img/logo-anthea.png" alt="Anthea Salud &amp; Estética" width="720" height="376"></a>
+    <button class="deseos-btn" id="deseosBtn" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>
+      <span>Mis deseos</span><b id="deseosNum">0</b>
+    </button>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section class="portada" id="inicio">
+      <div class="portada__foto"><img src="img/portada.jpg" alt="" width="1024" height="1280"></div>
+      <div class="portada__velo"></div>
+      <div class="portada__texto">
+        <p class="sobre" data-sube>Christmas Wishes · Menú de diciembre</p>
+        <h1 class="titular" id="titular">Seis deseos para <em>regalarte</em> antes de que termine el año.</h1>
+        <p class="bajada" data-sube>Seis rituales de spa de la colección Anthea Signature Experiences. Recorrelos con calma y quedate con el tuyo.</p>
+        <a class="btn btn--oro" href="#coleccion" data-sube data-iman>Ver los seis rituales</a>
+      </div>
+      <a class="portada__baja" href="#antojo" aria-label="Bajar"><span></span></a>
+    </section>
+
+    <!-- Cinta en movimiento -->
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta__pista">
+        <span>Anthea Royal</span><i>✦</i><span>Velvet Skin</span><i>✦</i><span>Christmas Glow</span><i>✦</i><span>Silent Night</span><i>✦</i><span>Light &amp; Relax</span><i>✦</i><span>Golden Christmas</span><i>✦</i>
+        <span>Anthea Royal</span><i>✦</i><span>Velvet Skin</span><i>✦</i><span>Christmas Glow</span><i>✦</i><span>Silent Night</span><i>✦</i><span>Light &amp; Relax</span><i>✦</i><span>Golden Christmas</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ¿Qué te pide el cuerpo? -->
+    <section class="antojo" id="antojo">
+      <div class="ancho">
+        <p class="sobre" data-ver>Empezá por acá</p>
+        <h2 class="subtitular" data-ver>¿Qué te pide el cuerpo hoy?</h2>
+        <p class="bajada" data-ver>Tocá lo que más se parezca a tu diciembre y te llevamos a tu ritual.</p>
+        <div class="antojos" id="antojos" data-ver></div>
+      </div>
+    </section>
+
+    <!-- La colección -->
+    <section class="coleccion" id="coleccion">
+      <div class="ancho coleccion__cabeza">
+        <div>
+          <p class="sobre" data-ver>La colección</p>
+          <h2 class="subtitular" data-ver>Seis rituales, un solo problema: elegir.</h2>
+        </div>
+        <div class="flechas" data-ver>
+          <button type="button" id="antes" aria-label="Ritual anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></svg></button>
+          <span class="cuenta"><b id="cuentaN">01</b> / 06</span>
+          <button type="button" id="despues" aria-label="Ritual siguiente"><svg viewBox="0 0 24 24"><path d="M9.5 5 16 12l-6.5 7"/></svg></button>
+        </div>
+      </div>
+      <div class="mazo" id="mazo" tabindex="0" aria-label="Rituales de la colección"></div>
+      <div class="puntos" id="puntos" aria-hidden="true"></div>
+      <p class="pista ancho">Deslizá para recorrerlos · tocá una tarjeta para ver qué incluye</p>
+    </section>
+
+    <!-- Cierre -->
+    <section class="cierre" id="cierre">
+      <div class="ancho">
+        <p class="sobre" data-ver>¿Ya sabés cuál?</p>
+        <h2 class="gigante" data-ver>Pedí tu <em>deseo.</em></h2>
+        <p class="bajada" data-ver>Marcá con el corazón los rituales que te gustaron y mandanos tu lista. Nosotras nos encargamos del resto.</p>
+        <div class="cierre__acciones" data-ver>
+          <button class="btn btn--oro" type="button" id="cierreLista" data-iman>Ver mi lista de deseos</button>
+          <a class="btn btn--linea" href="#coleccion">Volver a los rituales</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho pie__fila">
+      <p class="marca"><img src="img/logo-anthea.png" alt="Anthea Salud &amp; Estética" width="720" height="376"></p>
+      <p>Christmas Wishes · Anthea Signature Experiences · Precios en colones · Menú de diciembre</p>
+    </div>
+  </footer>
+
+  <!-- Ficha del ritual -->
+  <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaNombre" hidden>
+    <div class="ficha__fondo" data-cerrar></div>
+    <article class="ficha__hoja" id="fichaHoja">
+      <button class="ficha__cerrar" type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="ficha__foto"><img id="fichaImg" alt="" width="1024" height="1280"></div>
+      <div class="ficha__cuerpo">
+        <p class="sobre" id="fichaZona"></p>
+        <h2 class="ficha__nombre" id="fichaNombre"></h2>
+        <p class="ficha__promesa" id="fichaPromesa"></p>
+        <h3 class="ficha__sub">Tu ritual incluye</h3>
+        <ol class="pasos" id="fichaPasos"></ol>
+        <p class="ficha__frase" id="fichaFrase"></p>
+        <div class="ficha__precio">
+          <span>Tu ritual completo</span>
+          <strong>₡<b id="fichaPrecio">0</b></strong>
+        </div>
+        <div class="ficha__acciones">
+          <div class="sedes">
+            <p class="sedes__rotulo">Quiero este ritual en</p>
+            <div class="sedes__fila">
+              <a class="btn btn--oro" id="fichaUvita" target="_blank" rel="noopener noreferrer">Uvita</a>
+              <a class="btn btn--oro" id="fichaPerez" target="_blank" rel="noopener noreferrer">Pérez</a>
+            </div>
+          </div>
+          <button class="btn btn--linea" type="button" id="fichaDeseo"></button>
+          <button class="btn btn--texto" type="button" id="fichaIndirecta">Mandar la indirecta a alguien</button>
+        </div>
+        <div class="ficha__nav">
+          <button type="button" id="fichaAntes"></button>
+          <button type="button" id="fichaDespues"></button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Lista de deseos -->
+  <div class="lista" id="lista" role="dialog" aria-modal="true" aria-labelledby="listaTitulo" hidden>
+    <div class="lista__fondo" data-cerrar-lista></div>
+    <div class="lista__hoja">
+      <button class="ficha__cerrar" type="button" data-cerrar-lista aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <p class="sobre">Christmas Wishes</p>
+      <h2 class="subtitular" id="listaTitulo">Mi lista de deseos</h2>
+      <ul class="lista__items" id="listaItems"></ul>
+      <p class="lista__vacia" id="listaVacia">Todavía no marcaste ninguno. Tocá el corazón de los rituales que te gusten.</p>
+      <div class="lista__acciones" id="listaAcciones">
+        <div class="sedes">
+          <p class="sedes__rotulo">Enviar mi lista a la sede de</p>
+          <div class="sedes__fila">
+            <a class="btn btn--oro" id="listaUvita" target="_blank" rel="noopener noreferrer">Uvita</a>
+            <a class="btn btn--oro" id="listaPerez" target="_blank" rel="noopener noreferrer">Pérez</a>
+          </div>
+        </div>
+        <button class="btn btn--texto" type="button" id="listaIndirecta">Mandársela a quien me va a regalar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

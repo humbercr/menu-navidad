@@ -1,0 +1,5 @@
+publicar/
+.claude/
+.DS_Store
+# Afiches originales: solo referencia, no forman parte de la página
+/[1-6].jpeg
