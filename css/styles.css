@@ -256,7 +256,7 @@ body:not(.is-wrapped) .portada .btn[data-sube] { transition-delay: 2.1s; }
   position: relative; flex: none; width: var(--w); aspect-ratio: 4 / 5.9;
   scroll-snap-align: center; border-radius: 26px; overflow: hidden;
   background: #0b2a25; color: var(--crema);
-  transform: perspective(1000px) translateX(calc(var(--p) * -17%)) translateY(calc(var(--d, 0) * 30px)) scale(calc(1 - var(--d, 0) * .17)) rotateY(calc(var(--p) * -26deg)) rotateX(var(--rx, 0deg)) rotateZ(calc(var(--p) * 3deg + var(--rz, 0deg)));
+  transform: perspective(1000px) translateX(calc(var(--q, 0) * var(--jala, -17%))) translateY(calc(var(--d, 0) * var(--baja, 30px))) scale(calc(1 - var(--d, 0) * var(--encoge, .17))) rotateY(calc(var(--p) * var(--giro, -26deg))) rotateX(var(--rx, 0deg)) rotateZ(calc(var(--p) * 3deg + var(--rz, 0deg)));
   transform-style: preserve-3d;
   box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .85), 0 0 0 1px rgba(246, 237, 223, .08) inset;
   transition: box-shadow .5s, filter .5s;
@@ -408,6 +408,19 @@ body:not(.is-wrapped) .portada .btn[data-sube] { transition-delay: 2.1s; }
   .portada__velo { background: linear-gradient(180deg, rgba(6, 33, 28, .94) 0%, rgba(6, 33, 28, .82) 40%, rgba(6, 33, 28, .12) 68%, rgba(6, 33, 28, 0) 88%, var(--noche) 100%); }
 }
 @media (max-width: 620px) {
+  /* En el teléfono el mazo se vuelve un abanico solapado: la carta del frente más angosta y las vecinas detrás, a la vista. */
+  .mazo { --w: min(64vw, 300px); gap: 0; padding-top: 30px; padding-bottom: 64px; }
+  .carta { --jala: -36%; --giro: -34deg; --encoge: .2; --baja: 34px; border-radius: 22px; }
+  .carta__arriba { top: 14px; left: 16px; right: 12px; }
+  .carta__zona { display: none; }
+  .corazon { width: 44px; height: 44px; }
+  .carta__abajo { left: 18px; right: 18px; bottom: 18px; }
+  .carta__nombre { font-size: clamp(30px, 8.4vw, 38px); opacity: calc(1 - var(--d, 0) * .85); }
+  .carta__promesa { font-size: 14.5px; margin-top: 8px; }
+  .carta__fila { margin-top: 14px; padding-top: 13px; }
+  .carta__ver { font-size: 0; gap: 0; }
+  .carta__ver i { font-size: 16px; width: 40px; height: 40px; }
+  .carta__sello { top: 66px; }
   .coleccion__cabeza { flex-direction: column; align-items: flex-start; }
   .flechas { display: none; }
   .cierre__acciones .btn, .portada__texto .btn { width: 100%; }
@@ -421,7 +434,7 @@ body:not(.is-wrapped) .portada .btn[data-sube] { transition-delay: 2.1s; }
   [data-ver], [data-sube], .paso { opacity: 1; transform: none; }
   .titular .pal > span { transform: none; }
   .carta { transform: none; filter: none; }
-  .carta__promesa, .carta__fila, .carta__nombre { opacity: 1; transform: none; }
+  .carta__promesa, .carta__fila, .carta__nombre { opacity: 1 !important; transform: none; }
   .carta__foto img, .carta__abajo { transform: none; }
   #luces { display: none; }
 }

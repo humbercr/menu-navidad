@@ -264,6 +264,8 @@
       const pc = Math.max(-1.4, Math.min(1.4, p));
       c.style.setProperty('--p', pc.toFixed(3));
       c.style.setProperty('--d', Math.min(Math.abs(p), 1).toFixed(3));
+      c.style.setProperty('--q', (Math.sign(pc) * Math.min(pc * pc, 1.4)).toFixed(3)); // el acercamiento crece al alejarse del centro
+      c.style.zIndex = Math.round((1.6 - Math.min(Math.abs(p), 1.5)) * 10);
       if (Math.abs(p) < menor) { menor = Math.abs(p); mejor = i; }
     });
     if (mejor !== activa) activar(mejor);
