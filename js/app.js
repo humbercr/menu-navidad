@@ -67,7 +67,7 @@
     },
     {
       id: 'golden-christmas', nombre: 'Golden Christmas', zona: 'Cuerpo', img: 'img/golden.jpg',
-      promesa: 'Ritual de relajación profunda.', precio: 36000,
+      promesa: 'Ritual de relajación profunda.', precio: 35900,
       frase: 'Una pausa de bienestar para cuerpo y mente.', c: '#f2b866', t: '#452a08',
       pasos: [
         ['Masaje relajante en espalda', 'Ritmo lento, presión justa, cero prisa.'],
