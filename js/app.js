@@ -13,11 +13,11 @@
       promesa: 'La experiencia más exclusiva de la colección.', precio: 49900,
       frase: 'Nuestro ritual estrella para regalarte lo mejor.', c: '#e8cd8c', t: '#33280f',
       pasos: [
-        ['Masaje corporal de 60 minutos', 'Una hora entera para que espalda, hombros y cabeza suelten el año.'],
+        ['Masaje corporal de 60 minutos', 'Sumérgete en la relajación total con nuestras técnicas de masaje relajante que desconecta tus sentidos.'],
         ['Limpieza facial premium', 'Tu rostro limpio, fresco y descansado.'],
         ['Fotobiomodulación LED según valoración', 'Luz roja suave sobre tu piel mientras vos no hacés nada, si tu valoración lo indica.'],
         ['Exfoliación corporal', 'La piel se renueva y queda lista para recibir todo lo demás.'],
-        ['Tratamiento de hidratación profunda', 'La piel bebe lo que necesita y queda suave.'],
+        ['Tratamiento de hidratación profunda', 'Devuelve a tu piel la suavidad y la luminosidad que el año le quitó.'],
         ['Bebida de cortesía', 'Un brindis para cerrar tu ritual.'],
       ],
     },
