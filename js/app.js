@@ -195,7 +195,10 @@
 
   // ───────── Fin de la edición ─────────
   // js/edicion.js ya decidió por la fecha: si terminó, solo quedan las luces y los botones de WhatsApp del cierre.
-  if (document.documentElement.classList.contains('edicion-terminada')) return;
+  // Si ese archivo no bajó, se decide acá, para que nadie pida un ritual que ya no está.
+  const raiz = document.documentElement;
+  if (Date.now() >= Date.parse(raiz.dataset.termina)) raiz.classList.add('edicion-terminada');
+  if (raiz.classList.contains('edicion-terminada')) return;
 
   // ───────── Titular palabra por palabra ─────────
   (() => {

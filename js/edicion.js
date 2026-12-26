@@ -4,13 +4,12 @@
 (() => {
   'use strict';
 
-  // ÚNICO lugar con la fecha: el 1 de enero de 2027 a las 00:00 de Costa Rica, que son las 06:00 UTC
-  // (el mes 0 es enero). Es un instante fijo: da igual la zona horaria del teléfono.
-  // Para reabrir el año que viene: poné Date.UTC(2028, 0, 1, 6), revisá rituales y precios en app.js y publicá.
+  // ÚNICO lugar con la fecha: data-termina, en la etiqueta <html> de index.html (app.js también la lee, por si este
+  // archivo no baja). Lleva la hora de Costa Rica (-06:00), así que da igual la zona horaria del teléfono.
+  // Para reabrir el año que viene: poné ahí 2028-01-01T00:00:00-06:00, revisá rituales y precios en app.js y publicá.
   // El menú vuelve a verse apenas se publica.
-  const TERMINA = Date.UTC(2027, 0, 1, 6);
-
   const raiz = document.documentElement;
+  const TERMINA = Date.parse(raiz.dataset.termina);
   const termino = () => Date.now() >= TERMINA;
   let cerrada = false;
   function cerrar() {
@@ -26,7 +25,7 @@
   function revisar() {
     clearTimeout(reloj);
     if (cerrada) return;
-    if (!termino()) { reloj = setTimeout(revisar, Math.min(TERMINA - Date.now(), 30000)); return; }
+    if (!termino()) { reloj = setTimeout(revisar, Math.min(TERMINA - Date.now(), 30000) || 30000); return; }
     cerrar();
     scrollTo({ top: 0, behavior: 'instant' });
     const titulo = document.getElementById('finTitulo');

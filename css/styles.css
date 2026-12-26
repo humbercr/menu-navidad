@@ -468,8 +468,8 @@ body:not(.is-wrapped) .portada .btn[data-sube] { transition-delay: 2.1s; }
 
 /* ───────── Fin de la edición ─────────
    js/edicion.js pone .edicion-terminada en <html>: queda solo el cierre (y las luces). */
-.edicion-terminada body { overflow: hidden auto; --tinte: #2a2110 !important; --acento: #e3c27a !important; }
-.edicion-terminada body > :not(.fin, #luces) { display: none !important; }
+.edicion-terminada body { overflow-x: hidden; overflow-y: auto; --tinte: #2a2110 !important; --acento: #e3c27a !important; }
+.edicion-terminada body > :not(.fin):not(#luces) { display: none !important; }
 .edicion-terminada .fin[hidden] { display: flex !important; }
 .fin {
   min-height: 100vh; min-height: 100svh;
