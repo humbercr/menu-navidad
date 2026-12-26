@@ -465,3 +465,28 @@ body:not(.is-wrapped) .portada .btn[data-sube] { transition-delay: 2.1s; }
 @media (min-width: 900px) { .ficha__acciones { grid-template-columns: 1fr; } .ficha__acciones .btn--texto { justify-self: center; } }
 
 [hidden] { display: none !important; }
+
+/* ───────── Fin de la edición ─────────
+   js/edicion.js pone .edicion-terminada en <html>: queda solo el cierre (y las luces). */
+.edicion-terminada body { overflow: hidden auto; --tinte: #2a2110 !important; --acento: #e3c27a !important; }
+.edicion-terminada body > :not(.fin, #luces) { display: none !important; }
+.edicion-terminada .fin[hidden] { display: flex !important; }
+.fin {
+  min-height: 100vh; min-height: 100svh;
+  flex-direction: column; align-items: center; justify-content: center; gap: clamp(26px, 5svh, 48px); text-align: center;
+  padding: max(28px, env(safe-area-inset-top)) max(var(--borde), env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(var(--borde), env(safe-area-inset-left));
+}
+.fin .marca img { height: clamp(62px, 11svh, 92px); }
+.fin .titular { font-size: clamp(40px, 7vw, 84px); margin: 16px auto 20px; outline: none; }
+.fin .bajada { margin-inline: auto; }
+.fin__ritual { max-width: 25em; margin: 14px auto 0; font-size: clamp(17px, 1.6vw, 20px); text-wrap: balance; }
+.fin .sedes { width: min(400px, 100%); gap: 14px; }
+@media (max-height: 480px) {
+  .fin { gap: 14px; padding-block: 14px; }
+  .fin .marca img { height: 46px; }
+  .fin .titular { font-size: clamp(30px, 5vw, 40px); max-width: none; margin: 8px auto 8px; }
+  .fin__ritual { max-width: none; margin-top: 4px; }
+  .fin .sedes { gap: 8px; }
+  .fin .btn { min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .fin .btn--oro::after { animation: none; } }

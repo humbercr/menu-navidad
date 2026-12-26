@@ -174,6 +174,29 @@
     };
   })();
 
+  // ───────── Abrir WhatsApp ─────────
+  // En el teléfono se abre la app de WhatsApp directamente (no una página intermedia):
+  // con número va al chat de la sede; sin número, a la lista de contactos para elegir a quién enviarlo.
+  const esMovil = /Android|iPhone|iPod/i.test(navigator.userAgent);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="https://wa.me/"], a[href^="https://api.whatsapp.com/send"]');
+    if (!a || !esMovil) return;
+    const u = new URL(a.href);
+    const tel = u.hostname === 'wa.me' ? u.pathname.slice(1) : '';
+    const texto = u.searchParams.get('text') || '';
+    e.preventDefault();
+    const oculto = () => document.hidden;
+    const app = `whatsapp://send?${tel ? 'phone=' + tel + '&' : ''}text=${encodeURIComponent(texto)}`;
+    a.dataset.app = app;
+    location.href = app;
+    // Si la app no se abrió (no está instalada), se usa el enlace web en la misma pestaña.
+    setTimeout(() => { if (!oculto()) location.href = a.href; }, 2000);
+  });
+
+  // ───────── Fin de la edición ─────────
+  // js/edicion.js ya decidió por la fecha: si terminó, solo quedan las luces y los botones de WhatsApp del cierre.
+  if (document.documentElement.classList.contains('edicion-terminada')) return;
+
   // ───────── Titular palabra por palabra ─────────
   (() => {
     const h = $('#titular');
@@ -412,24 +435,6 @@
     const cuales = rs.map(r => `*${r.nombre}*`).join(rs.length === 2 ? ' o ' : ', ');
     return `Indirecta de diciembre 🎁 Ya sé qué quiero: ${cuales} en Anthea Salud & Estética.${rs.length === 1 ? ' ' + rs[0].promesa : ''} ${enlace(rs.length === 1 ? rs[0].id : '')}`.trim();
   };
-
-  // En el teléfono se abre la app de WhatsApp directamente (no una página intermedia):
-  // con número va al chat de la sede; sin número, a la lista de contactos para elegir a quién enviarlo.
-  const esMovil = /Android|iPhone|iPod/i.test(navigator.userAgent);
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="https://wa.me/"], a[href^="https://api.whatsapp.com/send"]');
-    if (!a || !esMovil) return;
-    const u = new URL(a.href);
-    const tel = u.hostname === 'wa.me' ? u.pathname.slice(1) : '';
-    const texto = u.searchParams.get('text') || '';
-    e.preventDefault();
-    const oculto = () => document.hidden;
-    const app = `whatsapp://send?${tel ? 'phone=' + tel + '&' : ''}text=${encodeURIComponent(texto)}`;
-    a.dataset.app = app;
-    location.href = app;
-    // Si la app no se abrió (no está instalada), se usa el enlace web en la misma pestaña.
-    setTimeout(() => { if (!oculto()) location.href = a.href; }, 2000);
-  });
 
   // ───────── Ficha ─────────
   const ficha = $('#ficha'), hoja = $('#fichaHoja');
